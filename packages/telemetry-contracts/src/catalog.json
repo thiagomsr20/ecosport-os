@@ -1,0 +1,2286 @@
+{
+  "version": "1.0",
+  "scope": "Candidate paths only. No confirmed vehicle mapping. Validation requires evidence from the vehicle register.",
+  "signals": [
+    {
+      "id": "engine.rpm",
+      "display_name": "engine rpm",
+      "unit": "rpm",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.state",
+      "display_name": "engine state",
+      "unit": "text",
+      "type": "string",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.coolant_temperature",
+      "display_name": "engine coolant temperature",
+      "unit": "celsius",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.oil_temperature",
+      "display_name": "engine oil temperature",
+      "unit": "celsius",
+      "type": "number",
+      "acquisition": {
+        "source": "additional_sensor",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.oil_pressure",
+      "display_name": "engine oil pressure",
+      "unit": "bar",
+      "type": "number",
+      "acquisition": {
+        "source": "additional_sensor",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.intake_temperature",
+      "display_name": "engine intake temperature",
+      "unit": "celsius",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.map",
+      "display_name": "engine map",
+      "unit": "kPa",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.throttle",
+      "display_name": "engine throttle",
+      "unit": "percent",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.accelerator",
+      "display_name": "engine accelerator",
+      "unit": "percent",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.load",
+      "display_name": "engine load",
+      "unit": "percent",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.injection_time",
+      "display_name": "engine injection time",
+      "unit": "ms",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.ignition_advance",
+      "display_name": "engine ignition advance",
+      "unit": "deg",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.lambda",
+      "display_name": "engine lambda",
+      "unit": "ratio",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.short_trim",
+      "display_name": "engine short trim",
+      "unit": "percent",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.long_trim",
+      "display_name": "engine long trim",
+      "unit": "percent",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.misfires",
+      "display_name": "engine misfires",
+      "unit": "count",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.afr",
+      "display_name": "engine afr",
+      "unit": "ratio",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.ethanol",
+      "display_name": "engine ethanol",
+      "unit": "percent",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.gasoline",
+      "display_name": "engine gasoline",
+      "unit": "percent",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.torque",
+      "display_name": "engine torque",
+      "unit": "Nm",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "engine.power",
+      "display_name": "engine power",
+      "unit": "kW",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.minimum",
+      "display_name": "cooling minimum",
+      "unit": "celsius",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.maximum",
+      "display_name": "cooling maximum",
+      "unit": "celsius",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.history",
+      "display_name": "cooling history",
+      "unit": "series",
+      "type": "number[]",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.fan",
+      "display_name": "cooling fan",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.stage",
+      "display_name": "cooling stage",
+      "unit": "level",
+      "type": "number",
+      "acquisition": {
+        "source": "unknown",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.fan_time",
+      "display_name": "cooling fan time",
+      "unit": "s",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.trend",
+      "display_name": "cooling trend",
+      "unit": "°C/min",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.thermostat",
+      "display_name": "cooling thermostat",
+      "unit": "text",
+      "type": "string",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.abnormal",
+      "display_name": "cooling abnormal",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.cycles",
+      "display_name": "cooling cycles",
+      "unit": "count",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "cooling.warmup",
+      "display_name": "cooling warmup",
+      "unit": "s",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "fuel.level",
+      "display_name": "fuel level",
+      "unit": "percent",
+      "type": "number",
+      "acquisition": {
+        "source": "analog_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "fuel.volume",
+      "display_name": "fuel volume",
+      "unit": "L",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "fuel.instant",
+      "display_name": "fuel instant",
+      "unit": "km/L",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "fuel.average",
+      "display_name": "fuel average",
+      "unit": "km/L",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "fuel.range",
+      "display_name": "fuel range",
+      "unit": "km",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "fuel.used",
+      "display_name": "fuel used",
+      "unit": "L",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "fuel.cost",
+      "display_name": "fuel cost",
+      "unit": "BRL",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "fuel.cost_per_km",
+      "display_name": "fuel cost per km",
+      "unit": "BRL/km",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.battery_voltage",
+      "display_name": "electrical battery voltage",
+      "unit": "volt",
+      "type": "number",
+      "acquisition": {
+        "source": "analog_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.charging_voltage",
+      "display_name": "electrical charging voltage",
+      "unit": "volt",
+      "type": "number",
+      "acquisition": {
+        "source": "analog_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.current",
+      "display_name": "electrical current",
+      "unit": "amp",
+      "type": "number",
+      "acquisition": {
+        "source": "additional_sensor",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.alternator",
+      "display_name": "electrical alternator",
+      "unit": "text",
+      "type": "string",
+      "acquisition": {
+        "source": "unknown",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.ignition",
+      "display_name": "electrical ignition",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.low_beam",
+      "display_name": "electrical low beam",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.high_beam",
+      "display_name": "electrical high beam",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.parking",
+      "display_name": "electrical parking",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.brake_lights",
+      "display_name": "electrical brake lights",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.reverse",
+      "display_name": "electrical reverse",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.left",
+      "display_name": "electrical left",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.right",
+      "display_name": "electrical right",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.hazards",
+      "display_name": "electrical hazards",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "electrical.fog",
+      "display_name": "electrical fog",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.speed",
+      "display_name": "vehicle speed",
+      "unit": "km/h",
+      "type": "number",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.distance",
+      "display_name": "vehicle distance",
+      "unit": "km",
+      "type": "number",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.odometer",
+      "display_name": "vehicle odometer",
+      "unit": "km",
+      "type": "number",
+      "acquisition": {
+        "source": "unknown",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.gear",
+      "display_name": "vehicle gear",
+      "unit": "text",
+      "type": "string",
+      "acquisition": {
+        "source": "calculated",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": true,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.clutch",
+      "display_name": "vehicle clutch",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.brake",
+      "display_name": "vehicle brake",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.handbrake",
+      "display_name": "vehicle handbrake",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.front_left",
+      "display_name": "vehicle front left",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.front_right",
+      "display_name": "vehicle front right",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.rear_left",
+      "display_name": "vehicle rear left",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.rear_right",
+      "display_name": "vehicle rear right",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.tailgate",
+      "display_name": "vehicle tailgate",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.hood",
+      "display_name": "vehicle hood",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.driver_belt",
+      "display_name": "vehicle driver belt",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.passenger_belt",
+      "display_name": "vehicle passenger belt",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.steering",
+      "display_name": "vehicle steering",
+      "unit": "deg",
+      "type": "number",
+      "acquisition": {
+        "source": "unknown",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.tire_fl",
+      "display_name": "vehicle tire fl",
+      "unit": "bar",
+      "type": "number",
+      "acquisition": {
+        "source": "additional_sensor",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.tire_fr",
+      "display_name": "vehicle tire fr",
+      "unit": "bar",
+      "type": "number",
+      "acquisition": {
+        "source": "additional_sensor",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.tire_rl",
+      "display_name": "vehicle tire rl",
+      "unit": "bar",
+      "type": "number",
+      "acquisition": {
+        "source": "additional_sensor",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "vehicle.tire_rr",
+      "display_name": "vehicle tire rr",
+      "unit": "bar",
+      "type": "number",
+      "acquisition": {
+        "source": "additional_sensor",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "climate.ac",
+      "display_name": "climate ac",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "climate.compressor",
+      "display_name": "climate compressor",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "digital_input",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "climate.pressure",
+      "display_name": "climate pressure",
+      "unit": "bar",
+      "type": "number",
+      "acquisition": {
+        "source": "unknown",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "climate.inside",
+      "display_name": "climate inside",
+      "unit": "celsius",
+      "type": "number",
+      "acquisition": {
+        "source": "additional_sensor",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "climate.outside",
+      "display_name": "climate outside",
+      "unit": "celsius",
+      "type": "number",
+      "acquisition": {
+        "source": "additional_sensor",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "diagnostic.active",
+      "display_name": "diagnostic active",
+      "unit": "codes",
+      "type": "string[]",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "diagnostic.pending",
+      "display_name": "diagnostic pending",
+      "unit": "codes",
+      "type": "string[]",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "diagnostic.history",
+      "display_name": "diagnostic history",
+      "unit": "codes",
+      "type": "string[]",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "diagnostic.freeze",
+      "display_name": "diagnostic freeze",
+      "unit": "object",
+      "type": "object",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "diagnostic.communication",
+      "display_name": "diagnostic communication",
+      "unit": "text",
+      "type": "string",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "diagnostic.modules",
+      "display_name": "diagnostic modules",
+      "unit": "codes",
+      "type": "string[]",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "diagnostic.mil",
+      "display_name": "diagnostic mil",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "diagnostic.abs",
+      "display_name": "diagnostic abs",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "diagnostic.airbag",
+      "display_name": "diagnostic airbag",
+      "unit": "bool",
+      "type": "boolean",
+      "acquisition": {
+        "source": "potential_network",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "gateway.uptime",
+      "display_name": "gateway uptime",
+      "unit": "s",
+      "type": "number",
+      "acquisition": {
+        "source": "device",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "gateway.temperature",
+      "display_name": "gateway temperature",
+      "unit": "celsius",
+      "type": "number",
+      "acquisition": {
+        "source": "device",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "gateway.memory",
+      "display_name": "gateway memory",
+      "unit": "byte",
+      "type": "number",
+      "acquisition": {
+        "source": "device",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "gateway.errors",
+      "display_name": "gateway errors",
+      "unit": "count",
+      "type": "number",
+      "acquisition": {
+        "source": "device",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "gateway.rssi",
+      "display_name": "gateway rssi",
+      "unit": "dBm",
+      "type": "number",
+      "acquisition": {
+        "source": "device",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": false,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "gateway.firmware",
+      "display_name": "gateway firmware",
+      "unit": "text",
+      "type": "string",
+      "acquisition": {
+        "source": "device",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    },
+    {
+      "id": "gateway.interfaces",
+      "display_name": "gateway interfaces",
+      "unit": "codes",
+      "type": "string[]",
+      "acquisition": {
+        "source": "device",
+        "protocol": "unknown",
+        "address": null,
+        "message_id": null,
+        "byte_offset": null,
+        "conversion": null
+      },
+      "validation": {
+        "status": "unknown",
+        "confidence": null,
+        "references": []
+      },
+      "capabilities": {
+        "simulated": true,
+        "estimated": false,
+        "real": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "ecosport-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite apps/dashboard",
+    "build": "vite build apps/dashboard",
+    "preview": "vite preview apps/dashboard",
+    "lint": "eslint apps packages tests && node tools/catalog.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "e2e": "playwright test",
+    "catalog": "node tools/catalog.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "typescript-eslint": "^8.46.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2",
+    "eslint": "^9.39.1",
+    "vitest": "^4.0.8",
+    "vite-plugin-pwa": "^1.1.0",
+    "prettier": "^3.6.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "ajv": "^8.17.1",
+    "fake-indexeddb": "^6.2.4",
+    "pngjs": "^7.0.0"
+  }
+}

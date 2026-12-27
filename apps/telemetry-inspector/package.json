@@ -1,0 +1,13 @@
+{
+  "name": "@eco/telemetry-inspector",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "exports": "./src/index.tsx",
+  "dependencies": {
+    "@eco/telemetry-contracts": "workspace:*",
+    "@eco/vehicle-core": "workspace:*",
+    "react": "^19.2.0",
+    "lucide-react": "^0.552.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@eco/dashboard",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@eco/telemetry-contracts": "workspace:*",
+    "@eco/simulation-engine": "workspace:*",
+    "@eco/vehicle-core": "workspace:*",
+    "@eco/vehicle-profiles": "workspace:*",
+    "@eco/ui": "workspace:*",
+    "@eco/telemetry-inspector": "workspace:*",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.552.0",
+    "three": "^0.180.0",
+    "zustand": "^5.0.8",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/space-grotesk": "^5.2.8"
+  }
+}

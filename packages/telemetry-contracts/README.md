@@ -1,0 +1,5 @@
+# Wire format 1.0
+
+One UTF-8 JSON object per WebSocket text message. See [the generated schema](frame.schema.json) and [the register](src/catalog.json). Run `pnpm catalog` after edits. A frame is a full snapshot. Missing keys mean unavailable. Use UTC, an increasing sequence per connection, finite numeric values in the specified units and at most 256 KiB. Unknown versions, fields and units are rejected. Introduce a new version and a tested converter before changing meaning, units or shape. Replay preserves provenance. Raw data is optional, independent of normalized signals.
+
+The candidate source describes an engineering path to investigate. It is not evidence of ECU support. Empty references and unknown confidence are intentional, including for standard-looking names. The [vehicle file](../../vehicles/ford/ecosport/2007/1.6-zetec-rocam-flex/) tracks discovery. No physical measurements or address assignments have been made. Simulated examples marked estimated are calculations on synthetic inputs. Device metadata uses gateway.*.

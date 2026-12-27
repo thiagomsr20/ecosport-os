@@ -1,0 +1,5769 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EcoSport OS 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sequence",
+    "timestamp",
+    "source",
+    "vehicle",
+    "signals"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "enum": [
+        "simulator",
+        "gateway"
+      ]
+    },
+    "vehicle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manufacturer",
+        "model",
+        "year"
+      ],
+      "properties": {
+        "manufacturer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1886,
+          "maximum": 2200
+        }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "engine.rpm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "rpm"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "text"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.coolant_temperature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "celsius"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.oil_temperature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "celsius"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.oil_pressure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bar"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.intake_temperature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "celsius"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.map": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "kPa"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.throttle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "percent"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.accelerator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "percent"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.load": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "percent"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.injection_time": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "ms"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.ignition_advance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "deg"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.lambda": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "ratio"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.short_trim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "percent"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.long_trim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "percent"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.misfires": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "count"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.afr": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "ratio"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.ethanol": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "percent"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.gasoline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "percent"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.torque": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "Nm"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "engine.power": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "kW"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.minimum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "celsius"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.maximum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "celsius"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.history": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "series"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 512
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.fan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.stage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "level"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.fan_time": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "s"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.trend": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "°C/min"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.thermostat": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "text"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.abnormal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.cycles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "count"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "cooling.warmup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "s"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "fuel.level": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "percent"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "fuel.volume": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "L"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "fuel.instant": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "km/L"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "fuel.average": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "km/L"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "fuel.range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "km"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "fuel.used": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "L"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "fuel.cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "BRL"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "fuel.cost_per_km": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "BRL/km"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.battery_voltage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "volt"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.charging_voltage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "volt"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.current": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "amp"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.alternator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "text"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.ignition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.low_beam": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.high_beam": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.parking": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.brake_lights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.reverse": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.left": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.right": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.hazards": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "electrical.fog": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.speed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "km/h"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.distance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "km"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.odometer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "km"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.gear": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "text"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.clutch": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.brake": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.handbrake": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.front_left": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.front_right": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.rear_left": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.rear_right": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.tailgate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.hood": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.driver_belt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.passenger_belt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.steering": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "deg"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.tire_fl": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bar"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.tire_fr": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bar"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.tire_rl": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bar"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "vehicle.tire_rr": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bar"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "climate.ac": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "climate.compressor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "climate.pressure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bar"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "climate.inside": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "celsius"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "climate.outside": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "celsius"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "diagnostic.active": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "codes"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "diagnostic.pending": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "codes"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "diagnostic.history": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "codes"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "diagnostic.freeze": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "object"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "number",
+                      "string",
+                      "boolean"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "diagnostic.communication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "text"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "diagnostic.modules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "codes"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "diagnostic.mil": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "diagnostic.abs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "diagnostic.airbag": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "bool"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "gateway.uptime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "s"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "gateway.temperature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "celsius"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "gateway.memory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "byte"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "gateway.errors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "count"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "gateway.rssi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "dBm"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "gateway.firmware": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "text"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        },
+        "gateway.interfaces": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "value",
+            "quality"
+          ],
+          "properties": {
+            "unit": {
+              "const": "codes"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quality": {
+              "enum": [
+                "real",
+                "estimated",
+                "simulated",
+                "stale",
+                "unavailable"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quality": {
+                "enum": [
+                  "stale",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "unavailable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "raw": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "protocol",
+          "id",
+          "bytes"
+        ],
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "bytes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "maxItems": 256
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "source": {
+        "const": "simulator"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "signals": {
+        "additionalProperties": {
+          "properties": {
+            "quality": {
+              "not": {
+                "const": "real"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
