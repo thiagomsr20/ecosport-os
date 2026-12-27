@@ -17,7 +17,7 @@ The phases describe deliverables and approval gates. Software simulation does no
 
 - Maintain responsive instruments, secondary screens, digital twin and driving restrictions.
 - Verify offline behavior and tablet layouts with automated browser tests.
-- Publish a demonstration when deployment is configured and authorized.
+- Keep the Pages demonstration synchronized with verified main-branch builds.
 
 ## Phase 3 · Hardware prototype
 
