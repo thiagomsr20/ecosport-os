@@ -1,0 +1,9 @@
+menu "EcoSport simulated gateway"
+    config ECOSPORT_SIM_AP_PASSWORD
+        string "Bench access point password"
+        default ""
+        help
+            Optional WPA2 password, 8 to 63 characters. Leave empty to
+            generate a new password on each boot and print it to the local console.
+            Avoid committing configured passwords.
+endmenu
