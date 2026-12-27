@@ -31,6 +31,18 @@ class FakeSocket {
 }
 afterEach(() => vi.useRealTimers())
 describe('local transport', () => {
+  it('retries a socket constructor failure and cancels the pending attempt on stop', () => {
+    vi.useFakeTimers()
+    const factory = vi.fn(() => {
+      throw Error('Unavailable')
+    })
+    const stop = new SocketSource('ws://example.test', factory).start(() => {})
+    vi.advanceTimersByTime(500)
+    expect(factory).toHaveBeenCalledTimes(2)
+    stop()
+    vi.advanceTimersByTime(20000)
+    expect(factory).toHaveBeenCalledTimes(2)
+  })
   it('validates incoming frames, marks stale data and reconnects after closure', () => {
     vi.useFakeTimers()
     const sockets: FakeSocket[] = []

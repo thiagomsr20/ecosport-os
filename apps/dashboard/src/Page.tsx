@@ -216,6 +216,56 @@ function Exports({ data, name }: { data: unknown[]; name: string }) {
     </div>
   )
 }
+function CompareTrips() {
+  const entries = useStore((s) => s.entries).filter((e) => e.kind === 'Trip')
+  const [first, setFirst] = useState(''),
+    [second, setSecond] = useState('')
+  const a = entries.find((e) => e.id === first) ?? entries[0],
+    b = entries.find((e) => e.id === second) ?? entries[1]
+  if (!a || !b)
+    return (
+      <Card title="Compare trips">
+        <p>Finish two trips to compare their distance, consumption and peak temperature.</p>
+      </Card>
+    )
+  const options = entries.map((e, i) => (
+    <option key={e.id} value={e.id}>
+      #{entries.length - i} · {new Date(e.date).toLocaleString()} · {e.data.source}
+    </option>
+  ))
+  return (
+    <Card title="Compare trips">
+      <label className="field">
+        Trip A
+        <select value={a.id} onChange={(e) => setFirst(e.target.value)}>
+          {options}
+        </select>
+      </label>
+      <label className="field">
+        Trip B
+        <select value={b.id} onChange={(e) => setSecond(e.target.value)}>
+          {options}
+        </select>
+      </label>
+      {a === b ? (
+        <p>Select two different trips.</p>
+      ) : (
+        Object.entries({
+          km: 'Distance · km',
+          seconds: 'Sampled time · s',
+          average: 'Average · km/h',
+          liters: 'Est. fuel · L',
+          peak: 'Peak coolant · °C',
+          events: 'Events',
+        }).map(([key, label]) => (
+          <Row key={key} name={label}>
+            A {a.data[key]} · B {b.data[key]}
+          </Row>
+        ))
+      )}
+    </Card>
+  )
+}
 function Log({ kind, exportable = false }: { kind: string; exportable?: boolean }) {
   const entries = useStore((s) => s.entries).filter((e) => e.kind === kind)
   const odo = numberValue(useStore((s) => s.frame?.signals['vehicle.odometer']))
@@ -774,6 +824,7 @@ export function Page({ page, go }: { page: string; go: (name: string) => void })
         <>
           <Trend options={numeric()} initial="engine.rpm" analysis />
           <div className="stack">
+            <CompareTrips />
             <Card title="History window">
               <Row name="Local points">{history.length} / 1,800</Row>
               <p>

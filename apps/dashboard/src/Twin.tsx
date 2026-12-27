@@ -43,36 +43,45 @@ export default function Twin({
   interactive?: boolean
 }) {
   const host = useRef<HTMLDivElement>(null)
+  const requested = useRef(view)
+  requested.current = view
   const state = useRef(motion(data))
   state.current = motion(data)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     const el = host.current!
     const canvas = document.createElement('canvas')
-    const gl = canvas.getContext('webgl2', { alpha: true, antialias: true })
+    const constrained = navigator.hardwareConcurrency <= 4
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: !constrained })
     if (!gl) {
       setFailed(true)
       return
     }
     const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true })
-    renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.25), 1.75))
+    renderer.setPixelRatio(constrained ? 0.85 : Math.min(Math.max(devicePixelRatio, 1.25), 1.75))
     el.appendChild(canvas)
     const scene = new T.Scene(),
       camera = new T.PerspectiveCamera(28, 1, 0.1, 70),
       model = buildModel()
     scene.add(model.root)
-    scene.environment = studio()
+    if (!constrained) scene.environment = studio()
     scene.environmentIntensity = 1.12
     const key = new T.DirectionalLight(0xf1f7ff, 1.9)
     key.position.set(5, 7, 3)
     const rim = new T.DirectionalLight(0x83bcff, 2.9)
     rim.position.set(-5, 3, -3)
-    scene.add(key, rim, new T.HemisphereLight(0xe6f1ff, 0x536487, 1.2))
+    scene.add(key, rim, new T.HemisphereLight(0xe6f1ff, 0x536487, constrained ? 2.2 : 1.2))
+    let view = requested.current
+    let changed = 0
+    const invalidate = () => {
+      changed = performance.now()
+    }
     const target = new T.Vector3(0, view === 'Engine' ? 1 : 0.78, view === 'Engine' ? 1.22 : -0.06)
     camera.position.set(...angles[view])
     camera.lookAt(target)
     const controls = interactive ? new OrbitControls(camera, canvas) : null
     if (controls) {
+      controls.addEventListener('change', invalidate)
       controls.target.copy(target)
       controls.minDistance = 3
       controls.maxDistance = 16
@@ -83,6 +92,7 @@ export default function Twin({
       const w = el.clientWidth,
         h = el.clientHeight
       if (!w || !h) return
+      invalidate()
       renderer.setSize(w, h, false)
       camera.aspect = w / h
       const extent =
@@ -111,17 +121,39 @@ export default function Twin({
     resize()
     let id = 0,
       last = 0,
-      rendered: ReturnType<typeof motion> | undefined,
-      changed = 0
+      rendered = ''
+    let visible = true
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible) invalidate()
+    })
+    visibility.observe(el)
     const loop = (now: number) => {
       id = requestAnimationFrame(loop)
-      if (document.hidden || now - last < 31) return
-      const s = state.current
-      if (rendered !== s) {
-        changed = now
-        rendered = s
+      if (document.hidden || !visible || now - last < (constrained ? 80 : 31)) return
+      if (view !== requested.current) {
+        view = requested.current
+        target.set(0, view === 'Engine' ? 1 : 0.78, view === 'Engine' ? 1.22 : -0.06)
+        camera.position.set(...angles[view])
+        camera.lookAt(target)
+        controls?.target.copy(target)
+        controls?.update()
+        resize()
       }
-      if (!interactive && !s.speed && !s.left && !s.right && !s.fan && now - changed > 850) return
+      const s = state.current
+      const fingerprint = JSON.stringify({ ...s, temp: s.temp === null ? null : s.temp > 100 })
+      if (rendered !== fingerprint) {
+        changed = now
+        rendered = fingerprint
+      }
+      if (
+        !s.speed &&
+        !s.left &&
+        !s.right &&
+        (!s.fan || (view === 'Exterior' && !s.doors[5])) &&
+        now - changed > 850
+      )
+        return
       model.update(s, view, now / 1000, Math.min(0.08, (now - last) / 1000))
       last = now
       renderer.render(scene, camera)
@@ -131,6 +163,7 @@ export default function Twin({
     return () => {
       cancelAnimationFrame(id)
       observer.disconnect()
+      visibility.disconnect()
       controls?.dispose()
       scene.traverse((m) => {
         if (m instanceof T.Mesh) {
@@ -142,7 +175,7 @@ export default function Twin({
       renderer.dispose()
       canvas.remove()
     }
-  }, [view, interactive])
+  }, [interactive])
   return (
     <div ref={host} className="twin" aria-label="EcoSport digital twin">
       {failed && (

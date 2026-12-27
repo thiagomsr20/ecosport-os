@@ -116,7 +116,14 @@ export function Gauge({ rpm = false, d, imperial }: { rpm?: boolean; d: Signals;
           {value === null ? '—' : value.toLocaleString('en-US')}
         </text>
         <text className="g-unit" x="190" y="243">
-          {value === null ? (d[key]?.quality ?? 'unavailable') : unit}
+          {value === null
+            ? (d[key]?.quality ?? 'unavailable')
+            : unit +
+              (d[key]?.quality === 'estimated'
+                ? ' · est.'
+                : d[key]?.quality === 'real'
+                  ? ' · real'
+                  : '')}
         </text>
         <path d="M137 270H243" stroke="#27374b" />
         <text className="g-label" x="190" y="293">
@@ -159,18 +166,29 @@ export function Cockpit({ go, driving }: { go: (name: string) => void; driving: 
       ? alerts.join(' · ')
       : open
         ? 'Panel open'
-        : 'No active alerts'
+        : usable(d['diagnostic.mil']) === null
+          ? 'Diagnostics unavailable'
+          : 'No active alerts'
   return (
     <section className={'cluster' + (driving ? ' driving' : '')}>
       <div className="instruments">
         <Gauge d={d} imperial={imperial} />
         <div className="center">
           <button
-            className={'health ' + (lost || alerts.length || open ? 'warn' : '')}
+            className={
+              'health ' +
+              (lost || alerts.length || open || usable(d['diagnostic.mil']) === null ? 'warn' : '')
+            }
             onClick={() => go('Diagnostics')}
             disabled={locked}
           >
-            {lost ? <OctagonAlert /> : alerts.length || open ? <TriangleAlert /> : <ShieldCheck />}
+            {lost || usable(d['diagnostic.mil']) === null ? (
+              <OctagonAlert />
+            ) : alerts.length || open ? (
+              <TriangleAlert />
+            ) : (
+              <ShieldCheck />
+            )}
             {status}
           </button>
           <div className="stage">
@@ -215,7 +233,9 @@ export function Cockpit({ go, driving }: { go: (name: string) => void; driving: 
               <button disabled={locked} key={id} className="metric" onClick={() => go(page)}>
                 <div className="metric-title">
                   <Icon style={{ color }} />
-                  {label}
+                  {q === 'estimated' && !label.startsWith('Est.')
+                    ? 'Est. ' + (id === 'fuel.instant' ? 'economy' : label.toLowerCase())
+                    : label}
                   <ChevronRight />
                 </div>
                 <div className="reading">

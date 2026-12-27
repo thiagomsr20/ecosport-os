@@ -21,7 +21,7 @@ async function shot(p: Page, name: string) {
   await p.waitForTimeout(450)
   await p.screenshot({ path: 'assets/screenshots/' + name + '.png' })
 }
-test('tablet cockpit, live controls, stale, offline recovery and inspection', async ({ page }) => {
+test('tablet cockpit, live controls, stale and recovery', async ({ page }) => {
   await expect(page.locator('.twin canvas')).toBeVisible()
   await page.waitForTimeout(900)
   for (const [width, height] of [
@@ -56,15 +56,23 @@ test('tablet cockpit, live controls, stale, offline recovery and inspection', as
   await expect(page.locator('.metric').nth(1)).toContainText('unavailable')
   await page.getByLabel('Scenario').selectOption('Stale samples')
   await expect(page.locator('.connection')).toContainText('Stale')
+  await page.getByLabel('Scenario').selectOption('Urban cruise')
+  await expect(page.locator('.connection')).toContainText('Connected')
+})
+test('inspection reuses the three-dimensional scene and exits to driving', async ({ page }) => {
+  await btn(page, 'Simulator').click()
   await page.getByLabel('Scenario').selectOption('Open doors')
   await btn(page, 'Close panel').click()
   await btn(page, 'Inspect 3D').click()
+  const canvas = await page.locator('.scene canvas').elementHandle()
   await btn(page, 'Isometric').click()
   await expect(page.locator('canvas')).toBeVisible()
   await page.waitForTimeout(950)
   await shot(page, 'twin')
   await btn(page, 'Rear').click()
   await btn(page, 'Thermal').click()
+  await expect(btn(page, 'Thermal')).toHaveAttribute('aria-pressed', 'true')
+  expect(await canvas?.evaluate((e) => e.isConnected)).toBe(true)
   await btn(page, 'Driving').click()
   await expect(btn(page, 'Simulator')).toHaveCount(0)
   await btn(page, 'Exit driving').click()
@@ -100,6 +108,7 @@ test('all engineering screens, trips, notes and session replay', async ({ page }
   await page.getByLabel('Observation').fill('Synthetic motion sample')
   await btn(page, 'Save note').click()
   await expect(page.locator('.ei-note')).toContainText('Synthetic motion sample')
+  await page.locator('.detail').evaluate((el) => el.scrollTo(0, 0))
   await shot(page, 'inspector')
   await btn(page, 'Replay').click()
   await expect(page.locator('.source')).toContainText('Replay')

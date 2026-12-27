@@ -117,22 +117,30 @@ function receive(frame: Frame | null, link: Link) {
   const origin = old.source + ' / ' + (frame?.source ?? 'unknown')
   let trip = old.trip
   if (alerts !== previous && alerts) {
-    record('Event', { event: alerts, source: origin })
+    const codes = usable(data['diagnostic.active'])
+    const freeze = usable(data['diagnostic.freeze'])
+    record('Event', {
+      event: alerts,
+      source: origin,
+      frame: frame?.sequence ?? '—',
+      codes: Array.isArray(codes) ? codes.join(', ') : '',
+      freeze: freeze ? JSON.stringify(freeze) : '',
+    })
     if (trip) trip = { ...trip, events: trip.events + 1 }
   }
   previous = alerts
   const fresh = link === 'Connected' && frame !== null
   if (fresh) recent.push(now)
   recent = recent.filter((t) => now - t < 2000)
-  let history = old.history
+  let history = frame && old.history.at(-1)?.source !== origin ? [] : old.history
   if (fresh && now - lastPoint >= 950) {
     const point = historyPoint(frame, now, origin)
-    history = [...old.history.slice(-1799), point]
+    history = [...history.slice(-1799), point]
     void save('history', String(now), point).catch(storageError)
     lastPoint = now
   }
   if (trip && fresh) {
-    const dt = previousTime ? Math.min((now - previousTime) / 1000, 2) : 0
+    const dt = previousTime ? Math.min((now - Math.max(previousTime, trip.start)) / 1000, 2) : 0
     const speed = numberValue(data['vehicle.speed']),
       eff = numberValue(data['fuel.instant']),
       temp = numberValue(data['engine.coolant_temperature'])
@@ -186,7 +194,7 @@ export function toggleTrip() {
   }
   record('Trip', {
     source: trip.source,
-    km: +trip.distance.toFixed(3),
+    km: trip.duration ? +trip.distance.toFixed(3) : '—',
     seconds: Math.round(trip.duration),
     average: trip.duration ? +((trip.distance * 3600) / trip.duration).toFixed(1) : '—',
     liters: trip.consumed ? +trip.consumed.toFixed(3) : '—',

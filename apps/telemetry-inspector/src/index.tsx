@@ -36,6 +36,7 @@ export function Inspector({
   const [recording, setRecording] = useState(false)
   const [count, setCount] = useState(0)
   const recordingRef = useRef<Frame[] | null>(null)
+  const bytes = useRef(2)
   const lastKey = useRef('')
   const [captures, setCaptures] = useState<Capture[]>([])
   const [imported, setImported] = useState<Frame[] | null>(null)
@@ -71,9 +72,14 @@ export function Inspector({
     lastKey.current = key
     setRecent((old) => [...old, frame].slice(-120))
     if (recordingRef.current) {
-      recordingRef.current.push(frame)
+      const size = new TextEncoder().encode(JSON.stringify(frame)).byteLength + 1
+      const full = bytes.current + size > 16 * 1024 * 1024
+      if (!full) {
+        bytes.current += size
+        recordingRef.current.push(frame)
+      }
       setCount(recordingRef.current.length)
-      if (recordingRef.current.length >= 1800) {
+      if (full || recordingRef.current.length >= 1800) {
         const frames = recordingRef.current
         recordingRef.current = null
         setRecording(false)
@@ -82,7 +88,7 @@ export function Inspector({
           .then(() => list<Capture>('captures'))
           .then(setCaptures)
           .catch((e) => setMessage(errorText(e)))
-        setMessage('Recording reached 1,800 frames and was saved locally.')
+        setMessage('Recording reached the frame or size limit. Saving locally.')
       }
     }
   }, [frame])
@@ -150,6 +156,7 @@ export function Inspector({
   }, [recent, signalKey, selectedKey, offset])
   const corr = correlation(pairs)
   const start = () => {
+    bytes.current = 2
     recordingRef.current = []
     setCount(0)
     setRecording(true)
@@ -257,8 +264,8 @@ export function Inspector({
           </div>
         ))}
         <p>
-          Up to three sessions are retained in this browser. Export important captures before recording
-          more.
+          Each recording is capped at 16 MiB. Up to three sessions are retained in this browser. Export
+          important captures before recording more.
         </p>
         {message && (
           <p role="status" className="ei-message">
