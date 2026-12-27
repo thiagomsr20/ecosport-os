@@ -1,0 +1,17 @@
+# Reference configuration, not a verified vehicle identity.
+manufacturer: Ford
+model: EcoSport
+model_year: 2007
+market: Brazil
+generation: first
+engine: 1.6 8V Zetec Rocam Flex
+transmission:
+  candidate: manual
+  status: hypothesis
+ecu:
+  installed: null
+  candidates: [IAW 4AFR, IAW 4CFR]
+  status: unknown
+physical_validation: none
+research_date: "2026-12-27"
+
