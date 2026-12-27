@@ -25,6 +25,8 @@ pio run -d firmware -e esp32-s3-sim
 pio run -d firmware -e native
 ```
 
+The reference build targets an **8 MiB flash** ESP32-S3-DevKitC-1 configuration and a custom **2 MiB factory app partition** in `firmware/partitions.csv`. Verify the actual board and flash variant before any bench flashing. There is no OTA slot. This is a project configuration choice, not evidence about vehicle electronics.
+
 The native environment requires a supported C++17 compiler. Alternatively, run the standalone native tests with CMake and a C++17 compiler
 
 ```sh
