@@ -16,9 +16,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -40,9 +42,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -64,9 +68,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -136,9 +142,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -160,9 +168,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -184,9 +194,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -232,9 +244,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -256,9 +270,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -280,9 +296,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -304,9 +322,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -352,9 +372,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -376,9 +398,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -400,9 +424,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -592,9 +618,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -616,9 +644,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -976,9 +1006,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -1312,9 +1344,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -1432,9 +1466,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -1792,9 +1828,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -1816,9 +1854,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,
@@ -1840,9 +1880,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": false,
@@ -2056,9 +2098,11 @@
         "conversion": null
       },
       "validation": {
-        "status": "unknown",
-        "confidence": null,
-        "references": []
+        "status": "hypothesis",
+        "confidence": "low",
+        "references": [
+          "A1"
+        ]
       },
       "capabilities": {
         "simulated": true,

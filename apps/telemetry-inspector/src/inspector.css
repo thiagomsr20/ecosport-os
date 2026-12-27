@@ -1,0 +1,151 @@
+.eco-inspector {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  color: #e4edf8;
+  font:
+    14px/1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+.eco-inspector .ei-card {
+  background: #0e1726;
+  border: 1px solid #263345;
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+}
+.eco-inspector h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0 0 6px;
+  color: #edf5ff;
+  font-weight: 650;
+}
+.eco-inspector p {
+  margin: 6px 0 12px;
+  color: #a9b9ce;
+}
+.eco-inspector .ei-head,
+.eco-inspector .ei-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.eco-inspector .ei-actions {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+.eco-inspector button {
+  background: #233b57;
+  color: #e6f2ff;
+  border: 1px solid #365371;
+  border-radius: 9px;
+  padding: 8px 13px;
+  cursor: pointer;
+  font: inherit;
+}
+.eco-inspector button:hover {
+  background: #315171;
+}
+.eco-inspector button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.eco-inspector label {
+  display: grid;
+  gap: 4px;
+  color: #a9b9ce;
+  min-width: 0;
+}
+.eco-inspector input:not([type='file']),
+.eco-inspector select,
+.eco-inspector textarea {
+  background: #0e1726;
+  color: #e4edf8;
+  border: 1px solid #34455b;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.eco-inspector textarea {
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+.eco-inspector .ei-badge {
+  border: 1px solid #34455b;
+  background: #0e1726;
+  border-radius: 20px;
+  padding: 3px 10px;
+  color: #aec8e4;
+  white-space: nowrap;
+}
+.eco-inspector .ei-live {
+  color: #82e9b5;
+  border-color: #29835a;
+}
+.eco-inspector .ei-session,
+.eco-inspector .ei-note {
+  border-top: 1px solid #263345;
+  padding: 10px 0;
+}
+.eco-inspector .ei-table {
+  overflow: auto;
+  max-height: 350px;
+  border: 1px solid #263345;
+  border-radius: 10px;
+}
+.eco-inspector table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+.eco-inspector th,
+.eco-inspector td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #263345;
+}
+.eco-inspector th {
+  background: #0e1726;
+  color: #a9b9ce;
+  position: sticky;
+  top: 0;
+}
+.eco-inspector .ei-mono,
+.eco-inspector .ei-bytes {
+  font-family: ui-monospace, monospace;
+}
+.eco-inspector .ei-bytes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.eco-inspector .ei-bytes span {
+  display: grid;
+  text-align: center;
+  border: 1px solid #34455b;
+  border-radius: 5px;
+  min-width: 30px;
+  padding: 3px 5px;
+  background: #0e1726;
+}
+.eco-inspector .ei-bytes .ei-changed {
+  color: #ffd28a;
+  border-color: #94713c;
+}
+.eco-inspector small {
+  color: #9baec5;
+}
+.eco-inspector .ei-message {
+  color: #9bcaff;
+}
